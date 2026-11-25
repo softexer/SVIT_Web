@@ -225,10 +225,10 @@ export class RegisterPageComponent implements OnInit {
     }
 
     // 2️⃣ Check if OTP is Verified
-    if (!this.isValidOtp) {
-      this.openSnackBar("Please verify your mobile number before submitting!", "");
-      return;
-    }
+    // if (!this.isValidOtp) {
+    //   this.openSnackBar("Please verify your mobile number before submitting!", "");
+    //   return;
+    // }
 
     const formattedDob = this.convertDobFormat(this.formData.dateOfBirth);
     console.log(formattedDob)
@@ -317,23 +317,60 @@ export class RegisterPageComponent implements OnInit {
   }
   mobileError: string = "";
 
-  onVerify(): void {
-    if (!this.formData.mobileNo || this.formData.mobileNo.length !== 10) {
-      this.mobileError = "Enter valid mobile number";
-      return;
-    }
-    this.mobileError = "";
-    this.authService.sendOtp("+91" + this.formData.mobileNo)
-      .then(response => {
-        console.log(response)
-        if (response.success) {
-          this.openOtpModal();
-          console.log(response.message);
-        } else {
-          console.error(response.message);
-        }
-      });
+  // onVerify(): void {
+  //   if (!this.formData.mobileNo || this.formData.mobileNo.length !== 10) {
+  //     this.mobileError = "Enter valid mobile number";
+  //     return;
+  //   }
+  //   this.mobileError = "";
+  //   this.authService.sendOtp("+91" + this.formData.mobileNo)
+  //     .then(response => {
+  //       console.log(response)
+  //       if (response.success) {
+  //         this.openOtpModal();
+  //         console.log(response.message);
+  //       } else {
+  //         console.error(response.message);
+  //       }
+  //     });
+  // }
+
+onVerify(): void {
+
+  if (!this.formData.mobileNo ||
+      !/^[6-9]\d{9}$/.test(this.formData.mobileNo)) {
+
+    this.mobileError = 'Enter a valid 10-digit mobile number';
+    return;
   }
+
+  this.mobileError = '';
+
+  this.authService.sendOtp('+91' + this.formData.mobileNo)
+    .then(response => {
+
+      if (response.success) {
+        this.openOtpModal();
+      } else {
+        this.mobileError = response.message || 'Failed to send OTP';
+        console.error(response);
+      }
+
+    })
+    .catch(error => {
+
+      console.error('Firebase OTP Error:', error);
+
+      if (error?.code?.includes('suspended')) {
+        this.mobileError =
+          'OTP service is temporarily unavailable. Please contact support.';
+      } else {
+        this.mobileError =
+          'Unable to send OTP. Please try again later.';
+      }
+
+    });
+}
 
   openOtpModal() {
     let senddata = {

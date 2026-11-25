@@ -53,14 +53,13 @@
                             [(ngModel)]="formData.mobileNo" name="mobileNo" (ngModelChange)="validateMobile()" required
                             maxlength="10" />
 
-                        <button type="button" class="verify-btn" (click)="onVerify()" [disabled]="isValidOtp">
+                        <!-- for the time being we hide this no otp process -->
+                        <!-- <button type="button" class="verify-btn" (click)="onVerify()" [disabled]="isValidOtp">
                             {{ isValidOtp ? 'Verified' : 'Verify' }}
-                        </button>
+                        </button> -->
 
                     </div>
-                    <!-- <p class="error-text" *ngIf="mobileError">{{ mobileError }}</p> -->
                     <small class="text-danger" *ngIf="errors['mobileNo']">
-                        <!-- {{ errors['mobileNo'] }} -->
                         {{ mobileError }}
                     </small>
 

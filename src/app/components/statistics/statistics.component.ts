@@ -8,6 +8,7 @@ import { MAT_DIALOG_DATA } from "@angular/material/dialog"
 import { HttpErrorResponse } from "@angular/common/http"
 import { SVITCustomerService } from "src/app/services/svit-customer.service"
 import { MatSnackBar } from "@angular/material/snack-bar"
+import { finalize } from 'rxjs/operators';
 
 interface VideoItem {
   id: number;
@@ -189,7 +190,115 @@ export class StatisticsComponent implements OnInit {
     this.Customerservice.showLoader.next(false);
   }
 
+// loadMockTests1(): void {
+//   this.Customerservice.showLoader.next(true);
 
+//   const payload = { userID: "svit2005@gmail.com" };
+
+//   this.Customerservice.GetMockTestPaper(payload)
+//     .pipe(
+//       finalize(() => {
+//         this.Customerservice.showLoader.next(false);
+//       })
+//     )
+//     .subscribe(async (res: any) => {
+
+//       console.log('Mock Test Response:', res);
+
+//       if (res.response !== 3) {
+//         this.preliminaryTests = [];
+//         this.appNumberTests = [];
+//         this.hallTicketTests = [];
+//         this.videos = [];
+//         return;
+//       }
+
+//       const selectedType = this.examtype?.trim().toLowerCase();
+
+//       console.log('Selected Exam Type:', selectedType);
+
+//       // Preliminary Tests
+//       this.preliminaryTests = (res.data?.preliminary || [])
+//         .filter((t: any) =>
+//           t.type?.trim().toLowerCase() === selectedType
+//         )
+//         .map((t: any, i: number) => ({
+//           id: t._id || i + 1,
+//           name: t.testName || `Prelim Test ${i + 1}`,
+//           testNumber: t.testNumber,
+//           testURL: t.testURL ? this.baseUrl + t.testURL : '',
+//           questions: t.questions || []
+//         }));
+
+//       // Application Tests
+//       this.appNumberTests = (res.data?.application || [])
+//         .filter((t: any) =>
+//           t.type?.trim().toLowerCase() === selectedType
+//         )
+//         .map((t: any, i: number) => ({
+//           id: t._id || i + 1,
+//           name: t.testName || `App Test ${i + 1}`,
+//           testNumber: t.testNumber,
+//           testURL: t.testURL ? this.baseUrl + t.testURL : '',
+//           questions: t.questions || []
+//         }));
+
+//       // Hall Ticket Tests
+//       this.hallTicketTests = (res.data?.hallticket || [])
+//         .filter((t: any) =>
+//           t.type?.trim().toLowerCase() === selectedType
+//         )
+//         .map((t: any, i: number) => ({
+//           id: t._id || i + 1,
+//           name: t.testName || `Hall Test ${i + 1}`,
+//           testNumber: t.testNumber,
+//           testURL: t.testURL ? this.baseUrl + t.testURL : '',
+//           questions: t.questions || []
+//         }));
+
+//       console.log('Preliminary Tests:', this.preliminaryTests);
+//       console.log('Application Tests:', this.appNumberTests);
+//       console.log('Hall Ticket Tests:', this.hallTicketTests);
+
+//       // Video Lectures
+//       const vids = res.data?.videolectures || [];
+
+//       this.videos = [];
+
+//       for (const item of vids) {
+//         if (item.testURL) {
+
+//           const videoUrl = this.baseUrl + item.testURL;
+
+//           let thumbnail = '';
+
+//           try {
+//             thumbnail = await this.generateMp4Thumbnail(videoUrl);
+//           } catch (error) {
+//             console.error('Video thumbnail error:', error);
+//           }
+
+//           const videoObj = {
+//             id: item._id,
+//             client_id: '',
+//             title: item.testName,
+//             content: '',
+//             url: videoUrl,
+//             thumbnail: thumbnail,
+//             videoId: item.testNumber?.toString() || '',
+//             playing: false
+//           };
+
+//           this.videos.push(videoObj);
+//         }
+//       }
+
+//       console.log('Video Lectures:', this.videos);
+
+//     }, (error: any) => {
+//       console.error('GetMockTestPaper API Error:', error);
+//     });
+// }
 
   generateMp4Thumbnail(videoUrl: string): Promise<string> {
     return new Promise((resolve) => {
