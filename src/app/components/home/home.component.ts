@@ -27,4 +27,8 @@ export class HomeComponent {
     const targetUrl = 'https://admin.atpsvit.softexer.com/#/login';
   window.open(targetUrl, '_blank');
   }
+
+  GotoScholoarship(){
+     this.router.navigateByUrl('/Scholarship');
+  }
 }

@@ -34,6 +34,7 @@ import { TestPageComponent } from './components/test-page/test-page.component';
 
 
 import { environment } from 'src/environments/environment';
+import { ScholoarshipPageComponent } from './components/scholoarship-page/scholoarship-page.component';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { environment } from 'src/environments/environment';
     StatisticsComponent,
     GetnumberComponent,
     TestPageComponent,
+    ScholoarshipPageComponent,
   ],
   imports: [
     BrowserModule,

@@ -113,7 +113,7 @@ export class RegisterPageComponent implements OnInit {
     // Reset all errors
     this.errors = {
       firstName: "",
-      lastName: "",
+      // lastName: "",
       dateOfBirth: "",
       mobileNo: "",
       fatherName: "",
@@ -128,10 +128,10 @@ export class RegisterPageComponent implements OnInit {
       isValid = false;
     }
 
-    if (!this.formData.lastName.trim()) {
-      this.errors["lastName"] = "Student Last Name is required";
-      isValid = false;
-    }
+    // if (!this.formData.lastName.trim()) {
+    //   this.errors["lastName"] = "Student Last Name is required";
+    //   isValid = false;
+    // }
 
     if (!this.formData.dateOfBirth) {
       this.errors["dateOfBirth"] = "Date of Birth is required";
@@ -235,7 +235,7 @@ export class RegisterPageComponent implements OnInit {
 
     const apiObj = {
       firstName: this.formData.firstName,
-      lastName: this.formData.lastName,
+      // lastName: this.formData.lastName,
       dob: formattedDob,
       phoneNumber: this.formData.mobileNo,
       fatherName: this.formData.fatherName,

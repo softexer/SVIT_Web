@@ -16,7 +16,7 @@
         <form #regForm="ngForm" (ngSubmit)="onRegisterNow(regForm)" class="registration-form">
             <div class="row">
                 <div class="col-md-4 form-group">
-                    <label class="form-label">Student First Name :</label>
+                    <label class="form-label">Student Name :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.firstName"
                         (ngModelChange)="clearError('firstName')" name="firstName" maxlength="80" />
 
@@ -25,7 +25,7 @@
                     </small>
 
                 </div>
-                <div class="col-md-4 form-group">
+                <!-- <div class="col-md-4 form-group">
                     <label class="form-label">Student Last Name :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.lastName" name="lastName"
                         (ngModelChange)="clearError('lastName')" required maxlength="80" />
@@ -33,7 +33,7 @@
                         {{ errors['lastName'] }}
                     </small>
 
-                </div>
+                </div> -->
                 <div class="col-md-4 form-group">
                     <label class="form-label">Date of Birth (DOB) :</label>
                     <input type="date" class="form-control form-input" [(ngModel)]="formData.dateOfBirth" required
@@ -43,9 +43,6 @@
                     </small>
 
                 </div>
-            </div>
-
-            <div class="row">
                 <div class="col-md-4 form-group">
                     <label class="form-label">Mobile No. :</label>
                     <div class="mobile-input-wrapper">
@@ -64,6 +61,10 @@
                     </small>
 
                 </div>
+            </div>
+
+            <div class="row">
+                
                 <div class="col-md-4 form-group">
                     <label class="form-label">Father Name :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.fatherName"
@@ -82,6 +83,11 @@
                     </small>
 
                 </div>
+                <div class="col-md-4 form-group">
+                    <label class="form-label">Insta ID (optional) :</label>
+                    <input type="text" class="form-control form-input" [(ngModel)]="formData.instaId" name="instaId"
+                        maxlength="70" />
+                </div> 
             </div>
 
             <div class="row">
@@ -143,11 +149,11 @@
             </div>
 
             <div class="row">
-                <div class="col-md-4 form-group">
+                <!-- <div class="col-md-4 form-group">
                     <label class="form-label">Insta ID (optional) :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.instaId" name="instaId"
                         maxlength="70" />
-                </div>
+                </div> -->
                 <div class="col-md-4 form-group">
                     <label class="form-label">Facebook (optional) :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.facebook" name="facebook"
@@ -161,13 +167,17 @@
                         Invalid email format
                     </small>
                 </div>
-            </div>
-
-            <div class="row">
                 <div class="col-md-4 form-group">
                     <label class="form-label">Student Aadhar Number(optional) :</label>
                     <input type="text" class="form-control form-input" [(ngModel)]="formData.aanchor" name="aanchor" />
                 </div>
+            </div>
+
+            <div class="row">
+                <!-- <div class="col-md-4 form-group">
+                    <label class="form-label">Student Aadhar Number(optional) :</label>
+                    <input type="text" class="form-control form-input" [(ngModel)]="formData.aanchor" name="aanchor" />
+                </div> -->
             </div>
 
 

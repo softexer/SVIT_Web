@@ -211,3 +211,145 @@ select::-ms-expand {
     gap: 15px;
     margin-top: 20px;
 }
+
+
+
+
+.page-content {
+    margin-top: 120px;
+    width: 100%;
+}
+
+.title-bar {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 15px;
+    box-sizing: border-box;
+
+    background: rgba(0, 6, 96, 1);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+}
+
+/* LEFT */
+.contact-blink {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 0;
+    animation: blinkSlow 3s infinite;
+}
+
+.contact-blink a {
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* CENTER */
+.title-text {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* RIGHT */
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-btn {
+    position: static;
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    background: transparent;
+    border: 1px solid #fff;
+    padding: 6px 12px;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-btn:hover {
+    background: #fff;
+    color: #000660;
+}
+
+@keyframes blinkSlow {
+    0%, 70%, 90%, 100% { opacity: 1; }
+    80% { opacity: 0; }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .title-bar {
+        grid-template-columns: 1fr auto;
+        row-gap: 10px;
+    }
+
+    .contact-blink {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+
+    .title-text {
+        justify-self: start;
+    }
+
+    .header-actions {
+        justify-self: end;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .page-content {
+        margin-top: 70px;
+    }
+
+    .title-bar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 8px;
+    }
+
+    .contact-blink {
+        justify-content: center;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .title-text {
+        font-size: 16px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .admin-btn {
+        padding: 7px 20px;
+        font-size: 12px;
+    }
+}

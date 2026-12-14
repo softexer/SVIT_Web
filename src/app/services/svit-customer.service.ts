@@ -56,5 +56,13 @@ export class SVITCustomerService {
       // { headers: { aieonki: token } }
     );
   }
+
+    ScholrshpReg(data: any): Observable<any> {
+    return this.http.post(
+      `${this.baseUrl}/api/customer/studentsignup`,
+      data,
+      // { headers: { aieonki: token } }
+    );
+  }
 }
 

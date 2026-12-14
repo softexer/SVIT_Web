@@ -5,6 +5,7 @@ import { LoginComponent } from './components/login/login.component';
 import { RegisterPageComponent } from './components/register-page/register-page.component';
 import { StatisticsComponent } from './components/statistics/statistics.component';
 import { TestPageComponent } from './components/test-page/test-page.component';
+import { ScholoarshipPageComponent } from './components/scholoarship-page/scholoarship-page.component';
 
 
 
@@ -17,6 +18,7 @@ const routes: Routes = [
   // { path: "products", component: ProductsComponent },
   // { path: "whowe", component: WhoWeComponent },
   // { path: "whatwe", component: WhatWeComponent },
+  { path: "Scholarship", component: ScholoarshipPageComponent },
   { path: '', redirectTo: '/home', pathMatch: 'full' },
 ];
 
