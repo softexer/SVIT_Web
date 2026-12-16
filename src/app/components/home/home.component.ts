@@ -12,7 +12,7 @@ export class HomeComponent {
 
  }
 
-  exams = ['EAPCET', 'ECET'];
+  exams = ['EAPCET', 'ECET','POLYCET'];
   onChange(e: Event) {
     // ngModel already sets selectedExam, but keep if you need extra logic
     this.selectedExam = (e.target as HTMLSelectElement).value;
