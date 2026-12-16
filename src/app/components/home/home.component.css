@@ -1,4 +1,8 @@
-/* Header Section */
+
+/* =====================================
+   HEADER SECTION
+===================================== */
+
 .header-container {
     text-align: center;
     padding: 20px 0;
@@ -29,182 +33,224 @@
     color: #333;
 }
 
-/* Title Bar */
- .title-bar {
-    background-color: rgba(0, 6, 96, 1);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: 'Inter';
-    height: 45px;
+
+/* =====================================
+   PAGE CONTENT
+===================================== */
+
+.page-content {
+    width: 100%;
+    margin-top: 120px;
+}
+
+
+/* =====================================
+   HEADER TITLE BAR
+===================================== */
+
+.title-bar {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 20px;
+    box-sizing: border-box;
+
+    background: #000660;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+
     display: flex;
-    justify-content: center;     /* keep title centered */
     align-items: center;
+    justify-content: space-between;
     position: relative;
 }
 
-.title-text {
-    pointer-events: none;
-}
+
+/* LEFT - CONTACT US */
+
 .contact-blink {
-    position: absolute;
-    left: 15px;
-    color: White;
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
-    animation: blinkSlow 3s infinite; /* ⏳ slower */
+    flex: 0 0 auto;
+
+    animation: blinkSlow 3s infinite;
 }
 
-@keyframes blinkSlow {
-    0%   { opacity: 1; }
-    70%  { opacity: 1; }  /* 👀 visible for longer time */
-    80%  { opacity: 0; }  /* blink off */
-    90%  { opacity: 1; }  /* blink on */
-    100% { opacity: 1; }
+.contact-blink a {
+    color: #fff;
+    text-decoration: none;
 }
 
 
-/* ADMIN BUTTON */
-.admin-btn {
-    position: absolute;
-    right: 15px;
-    background: transparent;
-    border: 1px solid white;
-    padding: 3px 10px;
-    color: white;
-    border-radius: 4px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.admin-btn:hover {
-    background: white;
-    color: rgba(0, 6, 96, 1);
-}
-
-.page-content {
-    margin-top: 120px;
-}
-
+/* CENTER - TITLE */
 
 .title-text {
-    pointer-events: none;     
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+/* RIGHT - HEADER BUTTONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+
+    margin-left: auto;
+    flex: 0 0 auto;
 }
 
 .admin-btn {
-    position: absolute;
-    right: 15px;              
-    background: transparent;  
-    border: 1px solid white;
-    padding: 3px 10px;
-    color: white;
-    border-radius: 4px;
-    font-size: 12px;
+    position: static;
+    background: transparent;
+    border: 1px solid #fff;
+
+    padding: 8px 22px;
+    color: #fff;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    align-items: center;
+
+    transition: all 0.2s ease;
 }
 
 .admin-btn:hover {
-    background: white;
-    color: rgba(0, 6, 96, 1);
+    background: #fff;
+    color: #000660;
 }
 
-.page-content {
-    margin-top: 120px;
+
+/* HEADER ANIMATION */
+
+@keyframes blinkSlow {
+    0%, 70%, 90%, 100% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0;
+    }
 }
 
-/* Content Section */
+
+/* =====================================
+   EXAM SELECTION SECTION
+===================================== */
+
+.tests-scroll {
+    width: 100%;
+    max-height: none;
+    height: auto;
+
+    overflow: visible;
+    box-sizing: border-box;
+}
+
 .content-container {
+    width: 100%;
     text-align: center;
     margin-top: 40px;
+    padding: 0 15px;
+    box-sizing: border-box;
 }
 
 .content-container h3 {
     margin-bottom: 20px;
-    font-family: 'Inter';
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
-    color: rgba(0, 0, 0, 1)
+    font-weight: 600;
+    color: #000;
 }
 
 
-/* Wrapper to control border + full width dropdown look */
+/* DROPDOWN WRAPPER */
+
 .select-wrapper {
     width: 450px;
+    max-width: 100%;
     margin: 0 auto;
     position: relative;
 }
 
 .custom-select {
     width: 100%;
-    padding: 8px;
+    padding: 8px 45px 8px 10px;
+
     font-size: 16px;
     border: 1px solid #ccc;
     background-color: #f1f1f1;
+
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
+
     outline: none;
     cursor: pointer;
+    box-sizing: border-box;
 }
 
-/* Gray box + arrow EXACT like screenshot */
+
+/* DROPDOWN ARROW */
+
 .select-wrapper::after {
     content: "▾";
+
     position: absolute;
     top: 0;
     right: 0;
+
     width: 40px;
-    /* size of right box */
     height: 100%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background-color: #c0c0c0;
-    /* gray box */
     pointer-events: none;
+
     font-size: 16px;
-    color: black;
+    color: #000;
 }
 
 
-/* Remove blue highlight on active/hover option */
-/* .custom-select option:checked,
+/* DROPDOWN OPTIONS */
+
 .custom-select option:hover,
-.custom-select option:active,
-.custom-select option:focus {
-  background-color: #e6e6e6 !important; 
-  color: black !important;
-} */
-/* Remove hover highlight completely */
-/* Hover color */
-/* remove hover highlight if you don't want it */
-.custom-select option:hover {
-    background-color: rgba(1, 11, 253, 0.12) !important;
-    color: black !important;
-}
-
-/* apply selected bg using attribute selector */
 .custom-select option[selected] {
-    background-color: rgba(1, 11, 253, 0.12) !important;
-    color: black !important;
+    background-color: rgba(1, 11, 253, 0.12);
+    color: #000;
 }
 
-
-/* Restore bottom border in the option list */
 select option {
     border-bottom: 1px solid #ddd;
 }
 
-/* Some browsers require this for full dropdown border fix */
 select::-ms-expand {
     display: none;
 }
 
-.tests-scroll {
-    max-height: 150px;
-    overflow-y: auto;
-}
+
+/* =====================================
+   TESTS CONTAINER
+===================================== */
+
 .tests-container {
     display: flex;
     flex-wrap: wrap;
@@ -213,129 +259,20 @@ select::-ms-expand {
 }
 
 
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 
+@media (max-width: 1100px) {
 
-.page-content {
-    margin-top: 120px;
-    width: 100%;
-}
-
-.title-bar {
-    width: 100%;
-    min-height: 48px;
-    padding: 8px 15px;
-    box-sizing: border-box;
-
-    background: rgba(0, 6, 96, 1);
-    color: #fff;
-    font-family: 'Inter', sans-serif;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 12px;
-}
-
-/* LEFT */
-.contact-blink {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    min-width: 0;
-    animation: blinkSlow 3s infinite;
-}
-
-.contact-blink a {
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-/* CENTER */
-.title-text {
-    text-align: center;
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-/* RIGHT */
-.header-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-}
-
-.admin-btn {
-    position: static;
-    flex-shrink: 0;
-    white-space: nowrap;
-
-    background: transparent;
-    border: 1px solid #fff;
-    padding: 6px 12px;
-    color: #fff;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.admin-btn:hover {
-    background: #fff;
-    color: #000660;
-}
-
-@keyframes blinkSlow {
-    0%, 70%, 90%, 100% { opacity: 1; }
-    80% { opacity: 0; }
-}
-
-/* TABLET */
-@media (max-width: 900px) {
     .title-bar {
-        grid-template-columns: 1fr auto;
-        row-gap: 10px;
+        min-height: 60px;
+        padding: 10px 15px;
     }
 
     .contact-blink {
-        grid-column: 1 / -1;
-        justify-content: center;
-    }
-
-    .title-text {
-        justify-self: start;
-    }
-
-    .header-actions {
-        justify-self: end;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    .page-content {
-        margin-top: 70px;
-    }
-
-    .title-bar {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 8px;
-    }
-
-    .contact-blink {
-        justify-content: center;
-        text-align: center;
-        font-size: 10px;
+        font-size: 11px;
+        gap: 3px;
     }
 
     .title-text {
@@ -343,13 +280,103 @@ select::-ms-expand {
     }
 
     .header-actions {
+        gap: 10px;
+    }
+
+    .admin-btn {
+        padding: 7px 14px;
+    }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    /* Page */
+
+    .page-content {
+        margin-top: 70px;
+    }
+
+    /* Header */
+
+    .title-bar {
+        height: auto;
+        min-height: auto;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 12px;
+        padding: 14px 8px;
+    }
+
+    .contact-blink {
+        justify-content: center;
+        flex-wrap: wrap;
+        white-space: normal;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .title-text {
+        position: static;
+        transform: none;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .header-actions {
         width: 100%;
         justify-content: center;
-        gap: 12px;
+        margin: 0;
+        gap: 15px;
     }
 
     .admin-btn {
         padding: 7px 20px;
         font-size: 12px;
+    }
+
+    /* Exam Selection */
+
+    .tests-scroll {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .content-container {
+        margin-top: 25px;
+        padding: 0 15px;
+    }
+
+    .content-container h3 {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .select-wrapper {
+        width: 60%;
+        max-width: 220px;
+    }
+
+    .custom-select {
+        width: 100%;
+        font-size: 15px;
+        padding: 10px 45px 10px 10px;
+    }
+
+    /* Tests */
+
+    .tests-container {
+        gap: 10px;
+        margin-top: 15px;
     }
 }

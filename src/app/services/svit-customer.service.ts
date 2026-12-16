@@ -49,7 +49,7 @@ export class SVITCustomerService {
   }
 
   //set to halltktno
-    SetToHallTktNo(data: any): Observable<any> {
+  SetToHallTktNo(data: any): Observable<any> {
     return this.http.post(
       `${this.baseUrl}/api/admin/setHallTicket`,
       data,
@@ -57,12 +57,29 @@ export class SVITCustomerService {
     );
   }
 
-    ScholrshpReg(data: any): Observable<any> {
+  //schorship
+  ScholrshpReg(data: any): Observable<any> {
     return this.http.post(
       `${this.baseUrl}/api/customer/studentsignup`,
       data,
       // { headers: { aieonki: token } }
     );
   }
+
+  // DownldHallTkt(data: any): Observable<any> {
+  //   return this.http.post(
+  //     `${this.baseUrl}/api/customer/downloadHallTicket`,
+  //     data,
+  //     // { headers: { aieonki: token } }
+  //   );
+  // }
+
+DownldHallTkt(data: any) {
+  return this.http.post(
+    this.baseUrl + '/api/customer/downloadHallTicket',
+    data,
+    { responseType: 'blob' }
+  );
+}
 }
 

@@ -1,311 +1,233 @@
 <main class="page-shell">
     <header class="topbar">
-        <div class="brand-block">
-            <div class="brand-title">SLN FOUNDATION SCHOLARSHIP TEST</div>
-            <p>Hosted at SVIT (Sri Venkateswara Institute of Technology) | Exam Date: 19-12-2026</p>
-        </div>
+        <a class="brand" href="#" aria-label="SLN Foundation Scholarship Test home" (click)="showRegistration($event)">
+            <span class="brand-mark" aria-hidden="true">SLN</span>
+            <span class="brand-copy">
+                <strong>SLN FOUNDATION SCHOLARSHIP TEST</strong>
+                <small>Hosted at SVIT | Exam Date: 19-12-2026</small>
+            </span>
+        </a>
+        <!-- <nav class="top-actions" aria-label="Registration actions">
+            <button class="button button-dark" type="button" [disabled]="page === 'success' || page === 'ticket'"
+                (click)="showRegistration()">Register Now</button>
+            <button class="button" [class.button-blue]="page !== 'register'" [class.button-dark]="page === 'register'"
+                type="button" (click)="showTicketLookup()">Download Hall Ticket</button>
+        </nav> -->
         <nav class="top-actions" aria-label="Registration actions">
-            <a class="button button-blue">Register Now</a>
-            <button class="button button-dark" type="button" (click)="downloadHallTicket()">Download Hall
-                Ticket</button>
+            <button class="button" [class.button-blue]="page === 'register'" [class.button-dark]="page !== 'register'"
+                type="button" (click)="showRegistration()">
+                Register Now
+            </button>
+
+            <button class="button" [class.button-blue]="page === 'ticket'" [class.button-dark]="page !== 'ticket'"
+                type="button" (click)="showTicketLookup()">
+                Download Hall Ticket
+            </button>
         </nav>
     </header>
 
-    <section class="form-card" aria-labelledby="form-title">
-        <h1 id="form-title">Inter 2nd Year Student Registration Form</h1>
-        <p class="intro">Fill all required academic &amp; residential details accurately for Hall Ticket generation.</p>
-        <div class="divider"></div>
+    <section class="form-card" *ngIf="page === 'register'" aria-labelledby="form-title">
+        <div class="section-heading">
+            <span class="eyebrow">SCHOLARSHIP EXAM · 2026</span>
+            <h1 id="form-title">Inter 2nd Year Student Registration</h1>
+            <p>Fill in your academic and residential details to register for the scholarship test.</p>
+        </div>
 
-
-        <form id="registration-form" #registrationForm="ngForm" (ngSubmit)="submitRegistration(registrationForm)"
-            novalidate>
-
-            <!-- ACADEMIC DETAILS -->
+        <form #registrationForm="ngForm" (ngSubmit)="submitRegistration(registrationForm)" novalidate>
+            <h2 class="group-title">Student details</h2>
             <div class="field-grid">
-
-                <!-- Student Name -->
-                <label class="field">
-                    <span>Student Name <b>*</b></span>
-                    <input name="studentName" type="text" [(ngModel)]="student.studentName" required minlength="3"
-                        maxlength="100" pattern="[a-zA-Z .'-]+" autocomplete="name" #studentName="ngModel" />
-
-                    <small class="error-text" *ngIf="studentName.invalid && (studentName.touched || submittedAttempt)">
-                        <span *ngIf="studentName.errors?.['required']">Student name is required.</span>
-                        <span *ngIf="studentName.errors?.['minlength']">Minimum 3 characters required.</span>
-                        <span *ngIf="studentName.errors?.['pattern']">Enter a valid student name.</span>
-                    </small>
-                </label>
-
-                <!-- Father Name -->
-                <label class="field">
-                    <span>Father's Name <b>*</b></span>
-                    <input name="fatherName" type="text" [(ngModel)]="student.fatherName" required minlength="3"
-                        maxlength="100" pattern="[a-zA-Z .'-]+" #fatherName="ngModel" />
-
-                    <small class="error-text" *ngIf="fatherName.invalid && (fatherName.touched || submittedAttempt)">
-                        <span *ngIf="fatherName.errors?.['required']">Father's name is required.</span>
-                        <span *ngIf="fatherName.errors?.['minlength']">Minimum 3 characters required.</span>
-                        <span *ngIf="fatherName.errors?.['pattern']">Enter a valid father's name.</span>
-                    </small>
-                </label>
-
-                <!-- Mother Name -->
-                <label class="field">
-                    <span>Mother's Name <b>*</b></span>
-                    <input name="motherName" type="text" [(ngModel)]="student.motherName" required minlength="3"
-                        maxlength="100" pattern="[a-zA-Z .'-]+" #motherName="ngModel" />
-
-                    <small class="error-text" *ngIf="motherName.invalid && (motherName.touched || submittedAttempt)">
-                        <span *ngIf="motherName.errors?.['required']">Mother's name is required.</span>
-                        <span *ngIf="motherName.errors?.['minlength']">Minimum 3 characters required.</span>
-                        <span *ngIf="motherName.errors?.['pattern']">Enter a valid mother's name.</span>
-                    </small>
-                </label>
-
-                <!-- Branch -->
-                <label class="field">
-                    <span>Inter Branch <b>*</b></span>
-                    <select name="branch" [(ngModel)]="student.branch" required #branch="ngModel">
+                <label class="field"><span>Student name <i>*</i></span><input name="studentName"
+                        [(ngModel)]="student.studentName" required minlength="3" maxlength="100" pattern="[a-zA-Z .'-]+"
+                        autocomplete="name" #studentName="ngModel"><small class="error-text"
+                        *ngIf="studentName.invalid && (studentName.touched || submittedAttempt)">Enter a valid student
+                        name.</small></label>
+                <label class="field"><span>Father's name <i>*</i></span><input name="fatherName"
+                        [(ngModel)]="student.fatherName" required minlength="3" maxlength="100" pattern="[a-zA-Z .'-]+"
+                        #fatherName="ngModel"><small class="error-text"
+                        *ngIf="fatherName.invalid && (fatherName.touched || submittedAttempt)">Enter a valid father's
+                        name.</small></label>
+                <label class="field"><span>Mother's name <i>*</i></span><input name="motherName"
+                        [(ngModel)]="student.motherName" required minlength="3" maxlength="100" pattern="[a-zA-Z .'-]+"
+                        #motherName="ngModel"><small class="error-text"
+                        *ngIf="motherName.invalid && (motherName.touched || submittedAttempt)">Enter a valid mother's
+                        name.</small></label>
+                <label class="field"><span>Inter branch <i>*</i></span><select name="branch"
+                        [(ngModel)]="student.branch" required #branch="ngModel">
                         <option value="" disabled>Select branch</option>
-                        <option *ngFor="let branch of branches" [value]="branch">
-                            {{ branch }}
-                        </option>
-                    </select>
-
-                    <small class="error-text" *ngIf="branch.invalid && (branch.touched || submittedAttempt)">
-                        Please select an inter branch.
-                    </small>
-                </label>
-
-                <!-- College -->
-                <label class="field">
-                    <span>Name of Inter College <b>*</b></span>
-                    <input name="collegeName" type="text" [(ngModel)]="student.collegeName" required minlength="2"
-                        maxlength="150" #collegeName="ngModel" />
-
-                    <small class="error-text" *ngIf="collegeName.invalid && (collegeName.touched || submittedAttempt)">
-                        <span *ngIf="collegeName.errors?.['required']">College name is required.</span>
-                        <span *ngIf="collegeName.errors?.['minlength']">Minimum 2 characters required.</span>
-                    </small>
-                </label>
-
-                <!-- DOB -->
-                <label class="field">
-                    <span>Date of Birth (DOB) <b>*</b></span>
-                    <input name="dateOfBirth" type="date" [(ngModel)]="student.dateOfBirth" required [max]="today"
-                        #dateOfBirth="ngModel" />
-
-                    <small class="error-text" *ngIf="dateOfBirth.invalid && (dateOfBirth.touched || submittedAttempt)">
-                        Please select a valid date of birth.
-                    </small>
-                </label>
-
-                <!-- Student Mobile -->
-                <label class="field">
-                    <span>Student Mobile Number <b>*</b></span>
-                    <input name="studentMobile" type="tel" inputmode="numeric" [(ngModel)]="student.studentMobile"
-                        required pattern="[6-9][0-9]{9}" maxlength="10" #studentMobile="ngModel" />
-
-                    <small class="error-text"
-                        *ngIf="studentMobile.invalid && (studentMobile.touched || submittedAttempt)">
-                        <span *ngIf="studentMobile.errors?.['required']">Student mobile number is required.</span>
-                        <span *ngIf="studentMobile.errors?.['pattern']">Enter a valid 10-digit mobile number.</span>
-                    </small>
-                </label>
-
-                <!-- Father Mobile -->
-                <label class="field">
-                    <span>Father Mobile Number <b>*</b></span>
-                    <input name="fatherMobile" type="tel" inputmode="numeric" [(ngModel)]="student.fatherMobile"
-                        required pattern="[6-9][0-9]{9}" maxlength="10" #fatherMobile="ngModel" />
-
-                    <small class="error-text"
-                        *ngIf="fatherMobile.invalid && (fatherMobile.touched || submittedAttempt)">
-                        <span *ngIf="fatherMobile.errors?.['required']">Father mobile number is required.</span>
-                        <span *ngIf="fatherMobile.errors?.['pattern']">Enter a valid 10-digit mobile number.</span>
-                    </small>
-                </label>
-
-                <!-- Email -->
-                <label class="field">
-                    <span>Email ID <b>*</b></span>
-                    <input name="email" type="email" [(ngModel)]="student.email" required email maxlength="150"
-                        autocomplete="email" #email="ngModel" />
-
-                    <small class="error-text" *ngIf="email.invalid && (email.touched || submittedAttempt)">
-                        <span *ngIf="email.errors?.['required']">Email address is required.</span>
-                        <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
-                    </small>
-                </label>
-
+                        <option *ngFor="let item of branches" [value]="item">{{ item }}</option>
+                    </select><small class="error-text"
+                        *ngIf="branch.invalid && (branch.touched || submittedAttempt)">Select an inter
+                        branch.</small></label>
+                <label class="field"><span>Name of inter college <i>*</i></span><input name="collegeName"
+                        [(ngModel)]="student.collegeName" required minlength="2" maxlength="150"
+                        #collegeName="ngModel"><small class="error-text"
+                        *ngIf="collegeName.invalid && (collegeName.touched || submittedAttempt)">Enter your college
+                        name.</small></label>
+                <label class="field"><span>Date of birth <i>*</i></span><input name="dateOfBirth" type="date"
+                        [(ngModel)]="student.dateOfBirth" required [max]="today" #dateOfBirth="ngModel"><small
+                        class="error-text"
+                        *ngIf="dateOfBirth.invalid && (dateOfBirth.touched || submittedAttempt)">Select a valid date of
+                        birth.</small></label>
+                <label class="field"><span>Student mobile number <i>*</i></span><input name="studentMobile" type="tel"
+                       (keypress)="numericOnly($event)" inputmode="numeric" [(ngModel)]="student.studentMobile" required pattern="[6-9][0-9]{9}"
+                        maxlength="10" #studentMobile="ngModel"><small class="error-text"
+                        *ngIf="studentMobile.invalid && (studentMobile.touched || submittedAttempt)">Enter a valid
+                        10-digit mobile number.</small></label>
+                <label class="field"><span>Father mobile number <i>*</i></span><input name="fatherMobile" type="tel"
+                        (keypress)="numericOnly($event)" inputmode="numeric" [(ngModel)]="student.fatherMobile" required pattern="[6-9][0-9]{9}"
+                        maxlength="10" #fatherMobile="ngModel"><small class="error-text"
+                        *ngIf="fatherMobile.invalid && (fatherMobile.touched || submittedAttempt)">Enter a valid
+                        10-digit mobile number.</small></label>
+                <label class="field"><span>Email address <i>*</i></span><input name="email" type="email"
+                        [(ngModel)]="student.email" required email maxlength="150" autocomplete="email"
+                        #email="ngModel"><small class="error-text"
+                        *ngIf="email.invalid && (email.touched || submittedAttempt)">Enter a valid email
+                        address.</small></label>
             </div>
 
-            <!-- RESIDENTIAL ADDRESS -->
-            <h2 class="section-title">Residential Address Details</h2>
-
-            <div class="field-grid address-grid">
-
-                <!-- Door Number -->
-                <label class="field">
-                    <span>Door Number <b>*</b></span>
-                    <input name="doorNumber" type="text" [(ngModel)]="student.doorNumber" required maxlength="30"
-                        #doorNumber="ngModel" />
-
-                    <small class="error-text" *ngIf="doorNumber.invalid && (doorNumber.touched || submittedAttempt)">
-                        Door number is required.
-                    </small>
-                </label>
-
-                <!-- Street -->
-                <label class="field street-field">
-                    <span>Street <b>*</b></span>
-                    <input name="street" type="text" [(ngModel)]="student.street" required maxlength="150"
-                        #street="ngModel" />
-
-                    <small class="error-text" *ngIf="street.invalid && (street.touched || submittedAttempt)">
-                        Street is required.
-                    </small>
-                </label>
-
-                <!-- Landmark -->
-                <label class="field">
-                    <span>Landmark <b>*</b></span>
-                    <input name="landmark" type="text" [(ngModel)]="student.landmark" required maxlength="150"
-                        #landmark="ngModel" />
-
-                    <small class="error-text" *ngIf="landmark.invalid && (landmark.touched || submittedAttempt)">
-                        Landmark is required.
-                    </small>
-                </label>
-
-                <!-- Village -->
-                <label class="field">
-                    <span>Village Name <b>*</b></span>
-                    <input name="village" type="text" [(ngModel)]="student.village" required maxlength="100"
-                        #village="ngModel" />
-
-                    <small class="error-text" *ngIf="village.invalid && (village.touched || submittedAttempt)">
-                        Village name is required.
-                    </small>
-                </label>
-
-                <!-- Mandal -->
-                <label class="field">
-                    <span>Mandal <b>*</b></span>
-                    <input name="mandal" type="text" [(ngModel)]="student.mandal" required maxlength="100"
-                        #mandal="ngModel" />
-
-                    <small class="error-text" *ngIf="mandal.invalid && (mandal.touched || submittedAttempt)">
-                        Mandal is required.
-                    </small>
-                </label>
-
-                <!-- District -->
-                <label class="field">
-                    <span>District <b>*</b></span>
-                    <input name="district" type="text" [(ngModel)]="student.district" required maxlength="100"
-                        #district="ngModel" />
-
-                    <small class="error-text" *ngIf="district.invalid && (district.touched || submittedAttempt)">
-                        District is required.
-                    </small>
-                </label>
-
+            <h2 class="group-title address-title">Residential address</h2>
+            <div class="field-grid">
+                <label class="field"><span>Door number <i>*</i></span><input name="doorNumber"
+                        [(ngModel)]="student.doorNumber" required maxlength="30" #doorNumber="ngModel"><small
+                        class="error-text" *ngIf="doorNumber.invalid && (doorNumber.touched || submittedAttempt)">Enter
+                        your door number.</small></label>
+                <label class="field"><span>Street <i>*</i></span><input name="street" [(ngModel)]="student.street"
+                        required maxlength="150" #street="ngModel"><small class="error-text"
+                        *ngIf="street.invalid && (street.touched || submittedAttempt)">Enter your
+                        street.</small></label>
+                <label class="field"><span>Landmark <i>*</i></span><input name="landmark" [(ngModel)]="student.landmark"
+                        required maxlength="150" #landmark="ngModel"><small class="error-text"
+                        *ngIf="landmark.invalid && (landmark.touched || submittedAttempt)">Enter a
+                        landmark.</small></label>
+                <label class="field"><span>Village name <i>*</i></span><input name="village"
+                        [(ngModel)]="student.village" required maxlength="100" #village="ngModel"><small
+                        class="error-text" *ngIf="village.invalid && (village.touched || submittedAttempt)">Enter your
+                        village.</small></label>
+                <label class="field"><span>Mandal <i>*</i></span><input name="mandal" [(ngModel)]="student.mandal"
+                        required maxlength="100" #mandal="ngModel"><small class="error-text"
+                        *ngIf="mandal.invalid && (mandal.touched || submittedAttempt)">Enter your
+                        mandal.</small></label>
+                <label class="field"><span>District <i>*</i></span><input name="district" [(ngModel)]="student.district"
+                        required maxlength="100" #district="ngModel"><small class="error-text"
+                        *ngIf="district.invalid && (district.touched || submittedAttempt)">Enter your
+                        district.</small></label>
             </div>
 
-            <!-- API MESSAGE -->
-            <p class="form-message" *ngIf="message" role="status">
-                {{ message }}
-            </p>
-
-            <!-- SUBMIT -->
-            <div class="submit-row">
-                <button class="button button-submit" type="submit" [disabled]="isSubmitting">
-
-                    {{ isSubmitting
-                    ? 'Submitting...'
-                    : 'Submit Registration & Generate Hall Ticket' }}
-
-                </button>
+            <p class="form-message" *ngIf="message" role="status">{{ message }}</p>
+            <div class="submit-row"><button class="button button-submit" type="submit" [disabled]="isSubmitting">{{
+                    isSubmitting ? 'Submitting…' : 'Submit registration' }} <span aria-hidden="true">→</span></button>
             </div>
-
         </form>
-
-        <!-- <form id="registration-form" #registrationForm="ngForm" (ngSubmit)="submitRegistration(registrationForm)" novalidate>
-      <div class="field-grid">
-        <label class="field">
-          <span>Student Name <b>*</b></span>
-          <input name="studentName" [(ngModel)]="student.studentName" required autocomplete="name" />
-        </label>
-        <label class="field">
-          <span>Father&apos;s Name <b>*</b></span>
-          <input name="fatherName" [(ngModel)]="student.fatherName" required />
-        </label>
-        <label class="field">
-          <span>Mother&apos;s Name <b>*</b></span>
-          <input name="motherName" [(ngModel)]="student.motherName" required />
-        </label>
-        <label class="field">
-          <span>Inter Branch <b>*</b></span>
-          <select name="branch" [(ngModel)]="student.branch" required>
-            <option value="" disabled>Select branch</option>
-            <option *ngFor="let branch of branches" [value]="branch">{{ branch }}</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Name of Inter College <b>*</b></span>
-          <input name="collegeName" [(ngModel)]="student.collegeName" required />
-        </label>
-        <label class="field">
-          <span>Date of Birth (DOB) <b>*</b></span>
-          <input name="dateOfBirth" type="date" [(ngModel)]="student.dateOfBirth" required />
-        </label>
-        <label class="field">
-          <span>Student Mobile Number <b>*</b></span>
-          <input name="studentMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" [(ngModel)]="student.studentMobile" required />
-        </label>
-        <label class="field">
-          <span>Father Mobile Number <b>*</b></span>
-          <input name="fatherMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" [(ngModel)]="student.fatherMobile" required />
-        </label>
-        <label class="field">
-          <span>Email ID <b>*</b></span>
-          <input name="email" type="email" [(ngModel)]="student.email" required autocomplete="email" />
-        </label>
-      </div>
-
-      <h2 class="section-title">Residential Address Details</h2>
-      <div class="field-grid address-grid">
-        <label class="field">
-          <span>Door Number <b>*</b></span>
-          <input name="doorNumber" [(ngModel)]="student.doorNumber" required />
-        </label>
-        <label class="field street-field">
-          <span>Street <b>*</b></span>
-          <input name="street" [(ngModel)]="student.street" required />
-        </label>
-        <label class="field">
-          <span>Landmark <b>*</b></span>
-          <input name="landmark" [(ngModel)]="student.landmark" required />
-        </label>
-        <label class="field">
-          <span>Village Name <b>*</b></span>
-          <input name="village" [(ngModel)]="student.village" required />
-        </label>
-        <label class="field">
-          <span>Mandal <b>*</b></span>
-          <input name="mandal" [(ngModel)]="student.mandal" required />
-        </label>
-        <label class="field">
-          <span>District <b>*</b></span>
-          <input name="district" [(ngModel)]="student.district" required />
-        </label>
-      </div>
-
-      <p class="form-message" *ngIf="message" role="status">{{ message }}</p>
-      <div class="submit-row">
-        <button class="button button-submit" type="submit">Submit Registration &amp; Generate Hall Ticket</button>
-      </div>
-    </form> -->
     </section>
+
+    <section class="result-card success-card" *ngIf="page === 'success'" aria-labelledby="success-title">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="eyebrow success-eyebrow">REGISTRATION CONFIRMED</span>
+        <h1 id="success-title">Registration successful!</h1>
+        <p class="result-intro">Your application for the SLN Foundation Scholarship Test has been received.</p>
+        <dl class="summary-list">
+            <div>
+                <dt>Student name</dt>
+                <dd>{{ confirmedStudent?.studentName }}</dd>
+            </div>
+            <div>
+                <dt>Registration number</dt>
+                <dd class="registration-code">{{ registrationNumber || 'Pending from registration service' }}</dd>
+            </div>
+            <div>
+                <dt>Test date</dt>
+                <dd>19-12-2026 <span>(10:00 AM – 01:00 PM)</span></dd>
+            </div>
+        </dl>
+        <button class="button button-blue continue-button" type="button" (click)="showTicketLookup()">Proceed to
+            download hall ticket <span aria-hidden="true">→</span></button>
+        <p class="helper-note" *ngIf="!registrationNumber">The registration API must return a registration number to
+            continue.</p>
+        <p class="helper-note" *ngIf="registrationNumber">Keep your registration number safe. You will need it with your
+            date of birth.</p>
+    </section>
+
+    <section class="result-card ticket-card" *ngIf="page === 'ticket'" aria-labelledby="ticket-title">
+        <!-- <button class="back-link" type="button" (click)="page = 'success'">← <span>Back</span></button> -->
+        <button class="back-link" type="button" (click)="showRegistration()">
+            ← <span>Back to registration</span>
+        </button>
+        <ng-container *ngIf="!ticketReady;">
+            <span class="eyebrow">EXAM DOCUMENTS</span>
+            <h1 id="ticket-title">Download hall ticket</h1>
+            <p class="result-intro">Enter your registration number and date of birth to access your hall ticket.</p>
+            <form #ticketForm="ngForm" (ngSubmit)="findTicket(ticketForm)" class="ticket-form" novalidate>
+
+                <label class="field">
+                    <span>Student Mobile Number <i>*</i></span>
+
+                    <input name="lookupRegistrationNumber" type="tel" inputmode="numeric"
+                        [(ngModel)]="lookupRegistrationNumber" required maxlength="10" pattern="[6-9][0-9]{9}"
+                        autocomplete="off" #lookupNumber="ngModel">
+
+                    <small class="error-text" *ngIf="lookupNumber.invalid && (lookupNumber.touched || ticketAttempted)">
+                        Enter a valid 10-digit mobile number.
+                    </small>
+                </label>
+
+                <label class="field">
+                    <span>Date of birth (DOB) <i>*</i></span>
+
+                    <input name="lookupDob" type="date" [(ngModel)]="lookupDob" required #lookupDate="ngModel">
+
+                    <small class="error-text" *ngIf="lookupDate.invalid && (lookupDate.touched || ticketAttempted)">
+                        Enter your date of birth.
+                    </small>
+                </label>
+
+                <p class="error-text" *ngIf="ticketError">
+                    {{ ticketError }}
+                </p>
+
+                <button class="button button-blue ticket-submit" type="submit" [disabled]="isSubmitting">
+                    {{ isSubmitting ? 'Downloading...' : 'Download Hall Ticket' }}
+                </button>
+
+            </form>
+        </ng-container>
+        <ng-template #ticketDetails>
+            <button class="back-link" type="button" (click)="showRegistration()">
+                ← <span>Back to registration</span>
+            </button>
+            <!-- <span class="eyebrow success-eyebrow">HALL TICKET READY</span>
+            <h1 id="ticket-title">Your exam details</h1>
+            <div class="hall-ticket">
+                <div class="ticket-heading"><strong>SLN FOUNDATION</strong><span>SCHOLARSHIP TEST · 2026</span></div>
+                <dl class="summary-list ticket-summary">
+                    <div>
+                        <dt>Student name</dt>
+                        <dd>{{ confirmedStudent?.studentName }}</dd>
+                    </div>
+                    <div>
+                        <dt>Registration number</dt>
+                        <dd class="registration-code">{{ registrationNumber }}</dd>
+                    </div>
+                    <div>
+                        <dt>Date of birth</dt>
+                        <dd>{{ confirmedStudent?.dateOfBirth }}</dd>
+                    </div>
+                    <div>
+                        <dt>Branch &amp; college</dt>
+                        <dd>{{ confirmedStudent?.branch }} · {{ confirmedStudent?.collegeName }}</dd>
+                    </div>
+                    <div>
+                        <dt>Exam date</dt>
+                        <dd>19-12-2026 · 10:00 AM – 01:00 PM</dd>
+                    </div>
+                    <div>
+                        <dt>Exam venue</dt>
+                        <dd>SVIT, Sri Venkateswara Institute of Technology</dd>
+                    </div>
+                </dl>
+            </div>
+            <button class="button button-blue ticket-submit print-button" type="button"
+                (click)="downloadHallTicket()">Print / save hall ticket</button> -->
+        </ng-template>
+    </section>
+    <footer class="page-footer">SLN Foundation Scholarship Test <span>·</span> 2026</footer>
 </main>
